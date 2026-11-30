@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Welkom{% endblock %}
+
+{% block content %}
+  <h1>Welkom</h1>
+  <p>Dit is de startpagina van je Flask-app.</p>
+  <p class="tijd">Het is nu {{ nu.strftime("%d-%m-%Y %H:%M") }}.</p>
+{% endblock %}

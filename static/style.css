@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+  background: #f4f1ea;
+  color: #2b2b2b;
+}
+
+header {
+  padding: 1rem 2rem;
+  background: #2b2b2b;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  width: min(90vw, 640px);
+  margin: 3rem auto;
+}
+
+.tijd { color: #666; }
+
+footer {
+  padding: 1rem 2rem;
+  text-align: center;
+  color: #666;
+}
