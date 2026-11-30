@@ -1,9 +1,71 @@
 {% extends "base.html" %}
 
-{% block title %}Welkom{% endblock %}
+{% block title %}Voorraad{% endblock %}
 
 {% block content %}
-  <h1>Welkom</h1>
-  <p>Dit is de startpagina van je Flask-app.</p>
-  <p class="tijd">Het is nu {{ nu.strftime("%d-%m-%Y %H:%M") }}.</p>
+  <h1>Voorraad</h1>
+
+  <section class="tegels">
+    <div class="tegel"><span>Producten</span><strong>{{ totaal_producten }}</strong></div>
+    <div class="tegel"><span>Stuks op voorraad</span><strong>{{ totaal_stuks }}</strong></div>
+    <div class="tegel"><span>Voorraadwaarde</span><strong>{{ totaal_waarde|euro }}</strong></div>
+    <div class="tegel {% if aantal_laag %}waarschuwing{% endif %}"><span>Lage voorraad</span><strong>{{ aantal_laag }}</strong></div>
+  </section>
+
+  <form class="filter" method="get">
+    <input type="search" name="q" value="{{ zoekterm }}" placeholder="Zoek op naam of categorie" aria-label="Zoeken">
+    <label><input type="checkbox" name="laag" value="1" {% if alleen_laag %}checked{% endif %}> Alleen lage voorraad</label>
+    <button type="submit">Zoeken</button>
+    {% if zoekterm or alleen_laag %}<a href="{{ url_for('index') }}">Wissen</a>{% endif %}
+  </form>
+
+  {% if producten %}
+    <div class="tabel-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Categorie</th>
+            <th class="getal">Aantal</th>
+            <th class="getal">Minimum</th>
+            <th class="getal">Prijs</th>
+            <th>Boeken</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in producten %}
+            <tr class="{% if p.aantal <= p.minimum %}laag{% endif %}">
+              <td>{{ p.naam }}</td>
+              <td>{{ p.categorie or "–" }}</td>
+              <td class="getal">
+                {{ p.aantal }}
+                {% if p.aantal <= p.minimum %}<span class="label">laag</span>{% endif %}
+              </td>
+              <td class="getal">{{ p.minimum }}</td>
+              <td class="getal">{{ p.prijs|euro }}</td>
+              <td>
+                <form class="boeken" method="post" action="{{ url_for('product_mutatie', product_id=p.id) }}">
+                  <input type="number" name="aantal" min="1" value="1" aria-label="Aantal voor {{ p.naam }}">
+                  <button name="soort" value="in" title="Bijboeken">+ In</button>
+                  <button name="soort" value="uit" title="Afboeken">− Uit</button>
+                </form>
+              </td>
+              <td class="acties">
+                <a href="{{ url_for('product_bewerken', product_id=p.id) }}">Bewerken</a>
+                <form method="post" action="{{ url_for('product_verwijderen', product_id=p.id) }}"
+                      onsubmit='return confirm({{ (p.naam ~ " verwijderen?")|tojson }})'>
+                  <button class="link gevaar">Verwijderen</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif totaal_producten %}
+    <p class="leeg">Geen producten gevonden met dit filter.</p>
+  {% else %}
+    <p class="leeg">Er zijn nog geen producten. <a href="{{ url_for('product_nieuw') }}">Voeg het eerste product toe.</a></p>
+  {% endif %}
 {% endblock %}

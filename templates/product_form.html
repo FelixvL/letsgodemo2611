@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Nieuw product" if nieuw else "Product bewerken" }}{% endblock %}
+
+{% block content %}
+  <h1>{{ "Nieuw product" if nieuw else "Product bewerken" }}</h1>
+
+  <form class="formulier" method="post">
+    <label>Naam
+      <input type="text" name="naam" value="{{ product.naam or '' }}" required autofocus>
+    </label>
+    <label>Categorie
+      <input type="text" name="categorie" value="{{ product.categorie or '' }}">
+    </label>
+    <label>Aantal op voorraad
+      <input type="number" name="aantal" min="0" step="1" value="{{ product.aantal or 0 }}">
+    </label>
+    <label>Minimale voorraad
+      <input type="number" name="minimum" min="0" step="1" value="{{ product.minimum or 0 }}">
+    </label>
+    <label>Prijs per stuk (€)
+      <input type="text" name="prijs" inputmode="decimal" value="{{ product.prijs or 0 }}">
+    </label>
+    <div class="knoppen">
+      <button type="submit">Opslaan</button>
+      <a href="{{ url_for('index') }}">Annuleren</a>
+    </div>
+  </form>
+{% endblock %}

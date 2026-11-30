@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Mutaties{% endblock %}
+
+{% block content %}
+  <h1>Mutaties</h1>
+
+  {% if mutaties %}
+    <div class="tabel-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tijd</th>
+            <th>Product</th>
+            <th>Soort</th>
+            <th class="getal">Aantal</th>
+            <th class="getal">Voorraad na</th>
+            <th>Opmerking</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in mutaties %}
+            <tr>
+              <td>{{ m.tijd|datumtijd }}</td>
+              <td>{{ m.product }}</td>
+              <td><span class="label {{ m.soort }}">{{ m.soort }}</span></td>
+              <td class="getal">{{ m.aantal }}</td>
+              <td class="getal">{{ m.voorraad_na }}</td>
+              <td>{{ m.opmerking }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="leeg">Er zijn nog geen mutaties geboekt.</p>
+  {% endif %}
+{% endblock %}

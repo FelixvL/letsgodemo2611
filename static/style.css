@@ -10,27 +10,93 @@ body {
   color: #2b2b2b;
 }
 
-header {
-  padding: 1rem 2rem;
+a { color: #00798c; }
+
+header { padding: 0.9rem 2rem; background: #2b2b2b; }
+
+nav { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+nav a { color: #fff; text-decoration: none; }
+nav .merk { font-weight: 700; margin-right: auto; }
+nav .knop { background: #00798c; padding: 0.4rem 0.9rem; border-radius: 6px; }
+
+main { flex: 1; width: min(94vw, 1000px); margin: 2rem auto; }
+h1 { margin-top: 0; }
+
+footer { padding: 1rem 2rem; text-align: center; color: #666; }
+
+/* Meldingen */
+.melding { padding: 0.7rem 1rem; border-radius: 6px; margin: 0 0 1rem; }
+.melding.ok { background: #dff3e4; color: #1d5b2f; }
+.melding.fout { background: #fbe1e1; color: #8a1f1f; }
+
+/* Tegels */
+.tegels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.tegel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.tegel span { display: block; color: #666; font-size: 0.85rem; }
+.tegel strong { font-size: 1.5rem; }
+.tegel.waarschuwing strong { color: #c0392b; }
+
+/* Formulieren */
+input[type="text"], input[type="search"], input[type="number"] {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #c9c4b8;
+  border-radius: 6px;
+  font: inherit;
+}
+button {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 6px;
   background: #2b2b2b;
-}
-
-nav a {
   color: #fff;
-  text-decoration: none;
-  font-weight: 600;
+  font: inherit;
+  cursor: pointer;
 }
+button:hover { background: #444; }
+button.link { background: none; color: #00798c; padding: 0; text-decoration: underline; }
+button.gevaar { color: #c0392b; }
 
-main {
-  flex: 1;
-  width: min(90vw, 640px);
-  margin: 3rem auto;
+.filter { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.filter input[type="search"] { flex: 1; min-width: 200px; }
+
+.formulier { display: grid; gap: 1rem; max-width: 420px; }
+.formulier label { display: grid; gap: 0.3rem; font-weight: 600; }
+.formulier input { font-weight: 400; }
+.knoppen { display: flex; align-items: center; gap: 1rem; }
+
+/* Tabellen */
+.tabel-wrap { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid #eee9dd; white-space: nowrap; }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #666; }
+tbody tr:last-child td { border-bottom: none; }
+.getal { text-align: right; font-variant-numeric: tabular-nums; }
+tr.laag { background: #fff6f4; }
+
+.boeken { display: flex; gap: 0.35rem; }
+.boeken input { width: 4.5rem; }
+.boeken button { padding: 0.35rem 0.6rem; }
+.acties { display: flex; gap: 0.9rem; align-items: center; }
+
+.label {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: #fbe1e1;
+  color: #8a1f1f;
 }
+.label.in { background: #dff3e4; color: #1d5b2f; }
+.label.correctie { background: #e6e6e6; color: #444; }
 
-.tijd { color: #666; }
-
-footer {
-  padding: 1rem 2rem;
-  text-align: center;
-  color: #666;
-}
+.leeg { background: #fff; padding: 2rem; border-radius: 10px; text-align: center; color: #666; }

@@ -3,22 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Startpagina{% endblock %}</title>
+  <title>{% block title %}Voorraad{% endblock %} · Voorraadbeheer</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header>
     <nav>
-      <a href="{{ url_for('index') }}">Home</a>
+      <a class="merk" href="{{ url_for('index') }}">Voorraadbeheer</a>
+      <a href="{{ url_for('index') }}">Voorraad</a>
+      <a href="{{ url_for('mutaties') }}">Mutaties</a>
+      <a class="knop" href="{{ url_for('product_nieuw') }}">+ Nieuw product</a>
     </nav>
   </header>
 
   <main>
+    {% for soort, melding in get_flashed_messages(with_categories=true) %}
+      <p class="melding {{ soort }}" role="status">{{ melding }}</p>
+    {% endfor %}
+
     {% block content %}{% endblock %}
   </main>
 
   <footer>
-    <small>Gemaakt met Flask</small>
+    <small>Gegevens staan in de map <code>data/</code> als JSON</small>
   </footer>
 </body>
 </html>
